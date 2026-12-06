@@ -37,6 +37,22 @@ add_library(lodepng STATIC ${lodepng_SOURCE_DIR}/lodepng.cpp)
 # SYSTEM: our strict warnings are not applied to LodePNG's header.
 target_include_directories(lodepng SYSTEM PUBLIC ${lodepng_SOURCE_DIR})
 
+# stb_image_write encodes JPEG files, and stb_image decodes them in the tests
+# (ADR 0010). Downloaded at configure time, pinned to a commit (the project
+# has no release tags) and checked by hash. It is header-only and ships no
+# CMakeLists.txt, so we declare an interface target for its headers.
+FetchContent_Declare(
+    stb
+    URL https://github.com/nothings/stb/archive/6b5799bae8a1fe3792691ef4b72ae26434c3e799.tar.gz
+    URL_HASH SHA256=87e9ecd2d2e0cb8fa35bf5a93ea6ca3999595ea4f0a4738ed1aac0a34cbd4da9
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(stb)
+
+add_library(stb INTERFACE)
+# SYSTEM: our strict warnings are not applied to stb's headers.
+target_include_directories(stb SYSTEM INTERFACE ${stb_SOURCE_DIR})
+
 # Core library: all engine code lives here so the app and tests share it.
 add_library(raytracer_core
     src/math/vector.cpp
@@ -53,9 +69,10 @@ add_library(raytracer_core
     src/light/light.cpp
     src/image/image.cpp
     src/io/png_saver.cpp
+    src/io/jpeg_saver.cpp
 )
 target_include_directories(raytracer_core PUBLIC src)
-target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng)
+target_link_libraries(raytracer_core PRIVATE raytracer_warnings lodepng stb)
 
 # Executable: a thin entry point over the core library.
 add_executable(raytracer src/main.cpp)

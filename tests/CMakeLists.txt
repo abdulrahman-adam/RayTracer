@@ -27,11 +27,12 @@ add_executable(raytracer_tests
     light/light_test.cpp
     image/image_test.cpp
     io/png_saver_test.cpp
+    io/jpeg_saver_test.cpp
 )
 # So every test file can include the shared test_helpers.hpp.
 target_include_directories(raytracer_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-# lodepng: the PNG tests decode saved files to check their pixels.
-target_link_libraries(raytracer_tests PRIVATE raytracer_core raytracer_warnings lodepng GTest::gtest_main)
+# lodepng and stb: the PNG and JPEG tests decode saved files to check their pixels.
+target_link_libraries(raytracer_tests PRIVATE raytracer_core raytracer_warnings lodepng stb GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(raytracer_tests)
