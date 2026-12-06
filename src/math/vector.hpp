@@ -30,6 +30,12 @@ public:
     // x * other.x + y * other.y + z * other.z. Neither vector is changed.
     double dot(const Vector& other) const;
 
+    // Returns the cross product of this vector and `other`: a new vector
+    // perpendicular to both, (y * other.z - z * other.y,
+    // z * other.x - x * other.z, x * other.y - y * other.x). Swapping the
+    // order flips its direction. Neither vector is changed.
+    Vector cross(const Vector& other) const;
+
     // Returns a new vector in the same direction as this one but with a
     // length of 1, by dividing each component by the length. The vector is
     // not changed. The zero vector has no direction, so it gives NaNs.

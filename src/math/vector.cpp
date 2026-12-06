@@ -47,6 +47,13 @@ double Vector::dot(const Vector& other) const
     return _x * other._x + _y * other._y + _z * other._z;
 }
 
+Vector Vector::cross(const Vector& other) const
+{
+    return Vector(_y * other._z - _z * other._y,
+                  _z * other._x - _x * other._z,
+                  _x * other._y - _y * other._x);
+}
+
 Vector Vector::normalised() const
 {
     const double length = std::sqrt(dot(*this));
