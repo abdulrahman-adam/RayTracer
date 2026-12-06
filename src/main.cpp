@@ -7,7 +7,7 @@
 #include "geometry/sphere.hpp"
 #include "geometry/triangle.hpp"
 #include "image/image.hpp"
-#include "io/png_saver.hpp"
+#include "io/jpeg_saver.hpp"
 #include "light/light.hpp"
 #include "material/lambert_shader.hpp"
 #include "math/vector.hpp"
@@ -45,9 +45,10 @@ int main()
     // Render the scene into the image
     camera.render(scene, image);
 
-    PngSaver saver;
-    saver.save(image, "image.png");
-    std::cout << "Saved image.png (" << imageWidth << "x" << imageHeight << ")\n";
+    // Save as JPEG: the screening room's preview tool only opens JPEG files
+    JpegSaver saver;
+    saver.save(image, "image.jpg");
+    std::cout << "Saved image.jpg (" << imageWidth << "x" << imageHeight << ")\n";
 
     return 0;
 }
