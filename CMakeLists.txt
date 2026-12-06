@@ -43,6 +43,7 @@ add_library(raytracer_core
     src/ray/ray.cpp
     src/geometry/sphere.cpp
     src/geometry/plane.cpp
+    src/geometry/triangle.cpp
     src/scene/scene.cpp
     src/trace/trace.cpp
     src/camera/camera.cpp
